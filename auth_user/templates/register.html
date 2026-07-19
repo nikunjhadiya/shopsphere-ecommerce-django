@@ -1,0 +1,47 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="registerpage">
+
+    <div class="registercard">
+
+        <div class="registerheading">
+            <h2>Create Account</h2>
+            <p>Join ShopSphere and start shopping today.</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="registermessage">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit">
+                Create Account
+            </button>
+        </form>
+
+        <div class="registerlinks">
+            <p>
+                Already have an account?
+                <a href="{% url 'login' %}">Login</a>
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

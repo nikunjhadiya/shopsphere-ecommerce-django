@@ -1,0 +1,57 @@
+{% extends 'main.html' %} {% load static %} {% block content %}
+
+<div class="updateprofilepage">
+  <div class="updateprofilecard">
+    <h2>Update Profile</h2>
+
+    {% if messages %} {% for i in messages %}
+    <p class="updatesuccess">{{ i }}</p>
+    {% endfor %} {% endif %}
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <div class="inputgroup">
+        <label>First Name</label>
+        <input
+          type="text"
+          name="fname"
+          value="{{ user.first_name }}"
+          placeholder="Enter first name"
+          required
+        />
+      </div>
+
+      <div class="inputgroup">
+        <label>Last Name</label>
+        <input
+          type="text"
+          name="lname"
+          value="{{ user.last_name }}"
+          placeholder="Enter last name"
+          required
+        />
+      </div>
+
+      <div class="inputgroup">
+        <label>Email Address</label>
+        <input
+          type="email"
+          name="email"
+          value="{{ user.email }}"
+          placeholder="Enter email"
+          required
+        />
+      </div>
+
+      <div class="inputgroup">
+        <label>Username</label>
+        <input type="text" value="{{ user.username }}" disabled />
+      </div>
+
+      <button type="submit" class="updateprofilebtn">Update Profile</button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

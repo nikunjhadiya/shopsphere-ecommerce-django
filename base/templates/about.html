@@ -1,0 +1,98 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="aboutpage">
+
+    <!-- Hero Section -->
+    <section class="abouthero">
+
+        <div class="aboutcontent">
+            <h1>About ShopSphere</h1>
+
+            <p>
+                Your trusted online shopping destination for quality products,
+                secure payments and lightning-fast delivery.
+            </p>
+
+            <a href="{% url 'home' %}" class="shopbtn">
+                Start Shopping
+            </a>
+        </div>
+
+    </section>
+
+    <!-- About -->
+    <section class="aboutsection">
+
+        <div class="aboutbox">
+
+            <h2>Who We Are</h2>
+
+            <p>
+                ShopSphere is a modern eCommerce platform built to make online
+                shopping simple, secure and enjoyable. We offer a wide range of
+                products with affordable pricing, trusted brands and a smooth
+                shopping experience.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Features -->
+
+    <section class="featuresection">
+
+        <div class="featurecard">
+            <h3>🚚 Fast Delivery</h3>
+            <p>Quick and reliable shipping across the country.</p>
+        </div>
+
+        <div class="featurecard">
+            <h3>🔒 Secure Payments</h3>
+            <p>100% secure online payment with trusted gateways.</p>
+        </div>
+
+        <div class="featurecard">
+            <h3>⭐ Premium Quality</h3>
+            <p>Only genuine and high-quality products.</p>
+        </div>
+
+        <div class="featurecard">
+            <h3>💬 24/7 Support</h3>
+            <p>Friendly customer support whenever you need help.</p>
+        </div>
+
+    </section>
+
+    <!-- Stats -->
+
+    <section class="statssection">
+
+        <div class="stat">
+            <h2>10K+</h2>
+            <p>Happy Customers</p>
+        </div>
+
+        <div class="stat">
+            <h2>500+</h2>
+            <p>Brands</p>
+        </div>
+
+        <div class="stat">
+            <h2>25K+</h2>
+            <p>Products</p>
+        </div>
+
+        <div class="stat">
+            <h2>99%</h2>
+            <p>Customer Satisfaction</p>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

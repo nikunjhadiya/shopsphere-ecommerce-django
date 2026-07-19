@@ -1,0 +1,34 @@
+{% extends 'main.html' %} {% block content %}
+
+<div class="loginpage">
+  <div class="logincard">
+    <div class="loginheading">
+      <h2>Welcome Back</h2>
+      <p>Login to your ShopSphere account</p>
+    </div>
+
+    {% if messages %} {% for i in messages %}
+    <div class="loginmessage">{{ i }}</div>
+    {% endfor %} {% endif %}
+
+    <form method="POST">
+      {% csrf_token %} {{ form.as_p }}
+
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="loginlinks">
+      <p>
+        Don't have an account?
+        <a href="{% url 'register' %}"> Register </a>
+      </p>
+
+      <p>
+        Forgot Password?
+        <a href="{% url 'forgot_pass' %}"> Click Here </a>
+      </p>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

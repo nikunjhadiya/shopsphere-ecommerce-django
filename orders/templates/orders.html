@@ -1,0 +1,168 @@
+{% extends "main.html" %} {% load static %} {% block content %}
+
+<div class="orderspage">
+  <div class="orderscontainer">
+    <!-- Header -->
+
+    <div class="ordersheader">
+      <h2>My Orders</h2>
+
+      <p>Track and manage your recent orders.</p>
+    </div>
+
+    <!-- Success Message -->
+
+    {% if messages %} {% for message in messages %}
+    <div class="ordermessage">{{ message }}</div>
+    {% endfor %} {% endif %}
+
+    <!-- Orders -->
+
+    {% for order in orders %}
+
+    <div class="ordercard">
+      <!-- Order Header -->
+
+      <div class="ordertop">
+        <div class="topbox">
+          <span>ORDER PLACED</span>
+
+          <strong>{{ order.created_at|date:"d M Y" }}</strong>
+        </div>
+
+        <div class="topbox">
+          <span>TOTAL</span>
+
+          <strong>₹{{ order.total_amount }}</strong>
+        </div>
+
+        <div class="topbox">
+          <span>SHIP TO</span>
+
+          <strong>{{ order.address.full_name }}</strong>
+        </div>
+
+        <div class="topbox right">
+          <span>ORDER ID</span>
+
+          <strong>#{{ order.id }}</strong>
+        </div>
+      </div>
+
+      <!-- Products -->
+
+      {% for item in order.orderitemmodel_set.all %}
+
+      <div class="productrow">
+        <!-- Product Image -->
+
+        <div class="productimage">
+          <img
+            src="{{ item.product.pimage.url }}"
+            alt="{{ item.product.pname }}"
+            class="cartimg"
+          />
+        </div>
+
+        <!-- Product Details -->
+
+        <div class="productdetails">
+          <h3>{{ item.product.pname }}</h3>
+
+          <p>
+            <strong>Price :</strong>
+
+            ₹{{ item.price }}
+          </p>
+
+          <p>
+            <strong>Quantity :</strong>
+
+            {{ item.quantity }}
+          </p>
+
+          <p>
+            <strong>Status :</strong>
+
+            {{ order.status }}
+          </p>
+        </div>
+
+        <!-- Buttons -->
+
+        <div class="orderactions">
+          <button class="trackbtn">Track Order</button>
+
+          <button class="detailbtn">Order Details</button>
+        </div>
+      </div>
+
+      {% endfor %}
+
+      <!-- Delivery Address -->
+
+      <div class="addressboxorder">
+        <h4>Delivery Address</h4>
+
+        <p>
+          <strong>Name :</strong>
+
+          {{ order.address.full_name }}
+        </p>
+
+        <p>
+          <strong>Mobile :</strong>
+
+          {{ order.address.phone_no }}
+        </p>
+
+        <p>
+          <strong>Email :</strong>
+
+          {{ order.address.email }}
+        </p>
+
+        <p>
+          <strong>Address :</strong>
+
+          {{ order.address.address }}
+        </p>
+
+        <p>
+          <strong>City :</strong>
+
+          {{ order.address.city }}, {{ order.address.state }} -
+          {{order.address.pin_code }}
+        </p>
+      </div>
+    </div>
+
+    {% empty %}
+
+    <!-- Empty Orders -->
+
+    <div class="emptyorders">
+
+    <div class="emptyicon">
+        📦
+    </div>
+
+    <h2>No Orders Found</h2>
+
+    <p>You haven't placed any orders yet.</p>
+
+    <a href="{% url 'home' %}" class="continuebtn">
+        Start Shopping
+    </a>
+
+</div>
+
+    {% endfor %} {% if orders %}
+    <div class="orderfooter">
+      <a href="{% url 'home' %}" class="continuebtn"> Continue Shopping </a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

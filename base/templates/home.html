@@ -1,0 +1,56 @@
+{% extends 'main.html' %} {% block content %}
+
+<div class="homepage">
+  <!-- Search -->
+  <div class="searchsection">
+    <form method="GET">
+      <input
+        type="text"
+        name="q"
+        placeholder="Search products..."
+        value="{{ request.GET.q }}"
+      />
+
+      <button type="submit">Search</button>
+    </form>
+  </div>
+
+  <!-- Categories -->
+  <div class="categorysection">
+    {% for category in categories %}
+    <a href="?cat={{ category.cname }}" class="categorycard">
+      <h3>{{ category.cname }}</h3>
+    </a>
+    {% endfor %}
+  </div>
+
+  <!-- Products -->
+  <div class="productsection">
+    {% for product in products %}
+    <div class="productcard">
+      <img src="{{ product.pimage.url }}" alt="" />
+      <h3>{{ product.pname }}</h3>
+      <p>{{ product.pdesc|truncatewords:20 }}</p>
+      <h4>₹ {{ product.price }}</h4>
+      <a href="{% url 'prod_det' product.id %}">
+        <button>View Product</button>
+      </a>
+      <form method="POST" action="{% url 'add_to_cart' product.id %}">
+        {% csrf_token %}
+        <button type="submit">Add To Cart</button>
+      </form>
+
+      <form method="POST" action="{% url 'buy_now' product.id %}">
+        {% csrf_token %}
+        <button type="submit">Buy Now</button>
+      </form>
+    </div>
+    {% empty %}
+
+    <h2>No Products Found</h2>
+
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'main.html' %} {% load static %} {% block content %}
+
+<div class="page">
+  <div class="addresslayout">
+    <div class="addresscontainer">
+      <div class="addressheader">
+        <h2>Edit Address</h2>
+      </div>
+
+      <div class="formbody">
+        <form method="POST" class="addressform">
+          {% csrf_token %}
+          <p>{{ form.full_name.label_tag }} {{ form.full_name }}</p>
+
+          <p>{{ form.phone_no.label_tag }} {{ form.phone_no }}</p>
+
+          <p>{{ form.email.label_tag }} {{ form.email }}</p>
+
+          <p>{{ form.address.label_tag }} {{ form.address }}</p>
+
+          <p>{{ form.city.label_tag }} {{ form.city }}</p>
+
+          <p>{{ form.state.label_tag }} {{ form.state }}</p>
+
+          <p>{{ form.pin_code.label_tag }} {{ form.pin_code }}</p>
+
+          <div class="defaultcheck">
+            {{ form.is_default }}
+            <label for="{{ form.is_default.id_for_label }}">
+              Set as default address
+            </label>
+          </div>
+
+          <button type="submit" class="savebtn">Update Address</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

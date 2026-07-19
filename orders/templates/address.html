@@ -1,0 +1,75 @@
+{% extends "main.html" %} {% load static %} {% block content %}
+
+<div class="page">
+  <div class="addresslayout">
+    <div class="addresscontainer">
+      <div class="addressheader">
+        <div>
+          <h2>Delivery Addresses</h2>
+          {% if messages %} {% for message in messages %}
+          <p class="message">{{ message }}</p>
+          {% endfor %} {% endif %}
+        </div>
+        <div class="addressaction">
+          {% if address_data|length < 5 %}
+          <a href="{% url 'add_address' %}" class="addaddressbtn">
+            Add Address
+          </a>
+          {% else %}
+          <span class="maxaddressmsg">Maximum 5 Addresses</span>
+          {% endif %}
+        </div>
+      </div>
+
+      {% for address in address_data %}
+
+      <div class="addressrow">
+        {% if address.is_default %}
+        <span class="defaultbadge">Default</span>
+        {% endif %}
+
+        <p><strong>Name :</strong> {{ address.full_name }}</p>
+
+        <p><strong>Mobile :</strong> {{ address.phone_no }}</p>
+
+        <p><strong>Email :</strong> {{ address.email }}</p>
+
+        <p><strong>Address :</strong> {{ address.address }}</p>
+
+        <p><strong>City :</strong> {{ address.city }}</p>
+
+        <p><strong>State :</strong> {{ address.state }}</p>
+
+        <p><strong>Pincode :</strong> {{ address.pin_code }}</p>
+
+        <div class="addressbtn">
+          <a href="{% url 'update_address' address.id %}" class="editlink">
+            Edit address
+          </a>
+
+          <span class="divider">|</span>
+
+          <a
+            href="{% url 'delete_address' address.id %}"
+            class="deletelink"
+            onclick="
+              return confirm('Are you sure you want to delete this address?');
+            "
+          >
+            Delete
+          </a>
+        </div>
+      </div>
+
+      {% empty %}
+
+      <div class="emptycart">
+        <h3>No Address Found</h3>
+      </div>
+
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

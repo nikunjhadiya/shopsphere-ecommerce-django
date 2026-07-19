@@ -1,0 +1,100 @@
+{% extends "main.html" %} {% load static %} {% block content %}
+
+<form method="POST" action="{% url 'place_order' %}">
+  {% csrf_token %}
+
+  <div class="checkoutpage">
+    <div class="checkoutcontainer">
+      <!-- LEFT -->
+      <div class="checkoutleft">
+        <div class="checkoutcard">
+          <h2>Delivery Address</h2>
+
+          {% if addresses %} {% for address in addresses %}
+
+          <label class="addressbox">
+            <div class="addresstop">
+              <input
+                type="radio"
+                name="address"
+                value="{{ address.id }}"
+                {%
+                if
+                address.is_default
+                %}checked{%
+                endif
+                %}
+                required
+              />
+
+              {% if address.is_default %}
+              <span class="defaultbadge">Default</span>
+              {% endif %}
+            </div>
+
+            <div class="addresscontent">
+              <h4>{{ address.full_name }}</h4>
+              <p>{{ address.phone_no }}</p>
+              <p>{{ address.email }}</p>
+              <p>{{ address.address }}</p>
+              <p>
+                {{ address.city }}, {{ address.state }} - {{ address.pin_code }}
+              </p>
+            </div>
+          </label>
+
+          {% endfor %} {% else %}
+
+          <h3>No Address Found</h3>
+
+          <a href="{% url 'add_address' %}">
+            <button type="button">Add Address</button>
+          </a>
+
+          {% endif %}
+        </div>
+
+        <div class="checkoutcard">
+          <h2>Order Items</h2>
+
+          {% for item in cart_items %}
+
+          <div class="orderitem">
+            <img src="{{ item.product.pimage.url }}" />
+
+            <div class="orderdetails">
+              <h3>{{ item.product.pname }}</h3>
+              <p>₹ {{ item.product.price }}</p>
+              <p>Qty : {{ item.quantity }}</p>
+            </div>
+
+            <div class="ordertotal">₹ {{ item.total }}</div>
+          </div>
+
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+
+      <div class="checkoutright">
+        <div class="summarycard">
+          <h2>Order Summary</h2>
+
+          <hr />
+
+          <div class="summaryrow">
+            <span>Grand Total</span>
+            <strong>₹ {{ grand_total }}</strong>
+          </div>
+
+          {% if addresses %}
+          <button type="submit" class="placeorderbtn">Place Order</button>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'main.html' %} {% load static %} {% block content %}
+
+<div class="page">
+  <h2>Add Address</h2>
+
+  <form method="POST" class="addressform">
+    {% csrf_token %} {{ form.as_p }}
+
+    <button type="submit" class="savebtn">Save Address</button>
+  </form>
+</div>
+
+{% endblock %}

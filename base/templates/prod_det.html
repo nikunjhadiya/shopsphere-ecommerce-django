@@ -1,0 +1,111 @@
+{% extends 'main.html' %}
+{% block content %}
+
+<div class="productpage">
+
+    <div class="productdetails">
+
+        <!-- Left Image -->
+        <div class="productgallery">
+
+            <div class="mainimage">
+                <img src="{{ product.pimage.url }}" alt="{{ product.pname }}">
+            </div>
+
+        </div>
+
+        <!-- Right Content -->
+        <div class="productinfo">
+
+            <span class="productbrand">{{ product.category.cname }}</span>
+
+            <h1>{{ product.pname }}</h1>
+
+            <div class="productrating">
+                <span>★★★★★</span>
+                <span class="reviewcount">(245 Reviews)</span>
+            </div>
+
+            <div class="pricearea">
+
+                <div class="priceleft">
+                    <h2>₹ {{ product.price }}</h2>
+                    <del>₹ {{ product.price|add:500 }}</del>
+                </div>
+
+                <span class="savebadge">Save 20%</span>
+
+            </div>
+
+            <p class="productdesc">
+                {{ product.pdesc }}
+            </p>
+
+            <!-- Offers -->
+            <div class="offerbox">
+
+                <h3>Available Offers</h3>
+
+                <ul>
+                    <li>🎉 10% Instant Discount on Credit Cards</li>
+                    <li>🚚 Free Delivery on orders above ₹999</li>
+                    <li>🔄 7 Days Easy Return</li>
+                    <li>💳 No Cost EMI Available</li>
+                </ul>
+
+            </div>
+
+            <!-- Quantity -->
+            <div class="quantitysection">
+
+                <label>Quantity</label>
+
+                <div class="qtycontrol">
+                    <button type="button">-</button>
+                    <input type="text" value="1" readonly>
+                    <button type="button">+</button>
+                </div>
+
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="actionbuttons">
+
+                <form method="POST" action="{% url 'add_to_cart' product.id %}">
+                    {% csrf_token %}
+                    <button class="cartbtn">
+                        🛒 Add to Cart
+                    </button>
+                </form>
+
+                <form method="POST" action="{% url 'buy_now' product.id %}">
+                    {% csrf_token %}
+                    <button class="buybtn">
+                        ⚡ Buy Now
+                    </button>
+                </form>
+
+            </div>
+
+            <!-- Delivery -->
+            <div class="deliveryinfo">
+
+                <div class="deliverycard">
+                    <strong>🚚 Delivery</strong>
+                    <p>Free delivery by Tomorrow</p>
+                </div>
+
+                <div class="deliverycard">
+                    <strong>🔒 Secure Payment</strong>
+                    <p>100% secure transactions</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

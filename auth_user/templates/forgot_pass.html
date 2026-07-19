@@ -1,0 +1,49 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="forgotpage">
+
+    <div class="forgotcard">
+
+        <div class="forgotheading">
+            <h2>Forgot Password</h2>
+            <p>Enter your registered email address to receive a password reset link.</p>
+        </div>
+
+        {% if messages %}
+            {% for i in messages %}
+                <div class="forgotmessage">
+                    {{ i }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit">
+                Send Reset Link
+            </button>
+        </form>
+
+        <div class="forgotlinks">
+            <p>
+                Remember your password?
+                <a href="{% url 'login' %}">
+                    Login
+                </a>
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

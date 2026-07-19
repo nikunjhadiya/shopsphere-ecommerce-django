@@ -1,0 +1,79 @@
+{% extends 'main.html' %} {% load static %} {% block css %} {% endblock %} {% block content %}
+<div class="profilepage">
+  <div class="profilecontainer">
+    <div class="profileheader">
+      <div>
+        <h2>My Profile</h2>
+
+        {% if messages %} {% for i in messages %}
+        <p class="profilesuccess">{{ i }}</p>
+        {% endfor %} {% endif %}
+      </div>
+    </div>
+
+    <div class="profilebody">
+      <div class="profileleft">
+        {% if profile_pic %}
+        <img src="{{ profile_pic.image.url }}" class="profileimg" />
+        {% else %}
+        <img src="{% static 'images/user.png' %}" class="profileimg" />
+        {% endif %}
+
+        <form
+          method="POST"
+          enctype="multipart/form-data"
+          class="uploadform"
+          id="uploadForm"
+        >
+          {% csrf_token %}
+
+          <input
+            type="file"
+            name="image"
+            id="id_image"
+            accept="image/*"
+            hidden
+            onchange="document.getElementById('uploadForm').submit()"
+          />
+
+          <label for="id_image" class="uploadbtn">
+            Change Photo
+            <i class="fa-solid fa-camera"></i>
+          </label>
+        </form>
+      </div>
+
+      <div class="profileright">
+        <div class="infobox">
+          <span>First Name</span>
+          <h4>{{ request.user.first_name }}</h4>
+        </div>
+
+        <div class="infobox">
+          <span>Last Name</span>
+          <h4>{{ request.user.last_name }}</h4>
+        </div>
+
+        <div class="infobox">
+          <span>Username</span>
+          <h4>{{ request.user.username }}</h4>
+        </div>
+
+        <div class="infobox">
+          <span>Email</span>
+          <h4>{{ request.user.email }}</h4>
+        </div>
+
+        <div class="profileactions">
+          <a href="{% url 'update_profile' %}"> Edit Profile </a>
+
+          <span>|</span>
+
+          <a href="{% url 'logout' %}"> Logout </a>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
