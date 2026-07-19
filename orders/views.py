@@ -1,4 +1,3 @@
-from urllib3 import request
 from django.contrib import messages
 from django.shortcuts import render, redirect
 from .models import Address, OrderItemModel, OrderModel
